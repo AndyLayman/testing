@@ -1,0 +1,24 @@
+{
+  "name": "mac-task-tracker",
+  "version": "1.0.0",
+  "description": "A native-looking Mac task tracker with time logging",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --mac"
+  },
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^33.0.0",
+    "electron-builder": "^25.0.0"
+  },
+  "build": {
+    "appId": "com.tasktracker.app",
+    "productName": "Task Tracker",
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": "dmg"
+    }
+  }
+}

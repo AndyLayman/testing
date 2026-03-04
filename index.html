@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Tracker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: rgba(246, 246, 246, 0.92);
+      --bg-secondary: #ffffff;
+      --bg-hover: rgba(0, 0, 0, 0.04);
+      --text-primary: #1d1d1f;
+      --text-secondary: #6e6e73;
+      --text-tertiary: #aeaeb2;
+      --accent: #007aff;
+      --accent-hover: #0066d6;
+      --green: #34c759;
+      --orange: #ff9500;
+      --red: #ff3b30;
+      --border: rgba(0, 0, 0, 0.08);
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      --radius: 10px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg-primary: rgba(30, 30, 30, 0.92);
+        --bg-secondary: #2c2c2e;
+        --bg-hover: rgba(255, 255, 255, 0.06);
+        --text-primary: #f5f5f7;
+        --text-secondary: #98989d;
+        --text-tertiary: #636366;
+        --border: rgba(255, 255, 255, 0.1);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+      }
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Draggable title bar area */
+    .titlebar {
+      -webkit-app-region: drag;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 0 80px;
+    }
+
+    .titlebar h1 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: -0.01em;
+    }
+
+    /* Main content */
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 20px 20px;
+    }
+
+    .content::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .content::-webkit-scrollbar-thumb {
+      background: var(--text-tertiary);
+      border-radius: 3px;
+    }
+
+    /* Add task input area */
+    .add-task-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      -webkit-app-region: no-drag;
+    }
+
+    .add-task-bar input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .add-task-bar input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+    }
+
+    .add-task-bar input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .add-task-bar button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+    }
+
+    .add-task-bar button:hover {
+      background: var(--accent-hover);
+    }
+
+    .add-task-bar button:active {
+      transform: scale(0.97);
+    }
+
+    /* Summary bar */
+    .summary-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding: 0 2px;
+    }
+
+    .summary-bar span {
+      font-size: 12px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .summary-bar .total-time {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Task list */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .task-item {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+      transition: box-shadow 0.15s, opacity 0.3s;
+    }
+
+    .task-item.completed {
+      opacity: 0.55;
+    }
+
+    .task-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Custom checkbox */
+    .checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid var(--text-tertiary);
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .checkbox:hover {
+      border-color: var(--accent);
+    }
+
+    .task-item.completed .checkbox {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .checkbox svg {
+      width: 12px;
+      height: 12px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transition: opacity 0.15s;
+    }
+
+    .task-item.completed .checkbox svg {
+      opacity: 1;
+    }
+
+    .task-name {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.3;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .task-item.completed .task-name {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .delete-btn {
+      width: 24px;
+      height: 24px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      opacity: 0;
+      transition: opacity 0.15s, background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .task-item:hover .delete-btn {
+      opacity: 1;
+    }
+
+    .delete-btn:hover {
+      background: rgba(255, 59, 48, 0.1);
+    }
+
+    .delete-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: var(--red);
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+    }
+
+    /* Time tracking row */
+    .time-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding-left: 30px;
+    }
+
+    .time-display {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+      min-width: 60px;
+      font-weight: 500;
+    }
+
+    .time-display.running {
+      color: var(--green);
+    }
+
+    .time-display.paused {
+      color: var(--orange);
+    }
+
+    .timer-btn {
+      width: 28px;
+      height: 28px;
+      border: none;
+      border-radius: 7px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, transform 0.1s;
+      flex-shrink: 0;
+    }
+
+    .timer-btn:active {
+      transform: scale(0.92);
+    }
+
+    .timer-btn svg {
+      width: 14px;
+      height: 14px;
+      fill: #fff;
+      stroke: none;
+    }
+
+    .btn-start {
+      background: var(--green);
+    }
+
+    .btn-start:hover {
+      background: #2db84e;
+    }
+
+    .btn-pause {
+      background: var(--orange);
+    }
+
+    .btn-pause:hover {
+      background: #e68600;
+    }
+
+    .btn-stop {
+      background: var(--red);
+    }
+
+    .btn-stop:hover {
+      background: #e0342a;
+    }
+
+    .timer-btn.disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-tertiary);
+    }
+
+    .empty-state .icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+      opacity: 0.5;
+    }
+
+    .empty-state p {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <h1>Task Tracker</h1>
+  </div>
+
+  <div class="content">
+    <div class="add-task-bar">
+      <input type="text" id="taskInput" placeholder="Add a new task..." autofocus>
+      <button id="addBtn">Add</button>
+    </div>
+
+    <div class="summary-bar" id="summaryBar" style="display: none;">
+      <span id="taskCount"></span>
+      <span class="total-time" id="totalTime"></span>
+    </div>
+
+    <div class="task-list" id="taskList"></div>
+
+    <div class="empty-state" id="emptyState">
+      <div class="icon">&#9745;</div>
+      <p>No tasks yet.<br>Add one above to get started.</p>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
