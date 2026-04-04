@@ -438,7 +438,6 @@
 </div>
 
 <script>
-  const KEY = "stogie-scores";
   const form = document.getElementById("form");
   const dotsEl = document.getElementById("dots");
   const ratingInput = document.getElementById("rating");
@@ -454,6 +453,7 @@
   const photoRemove = document.getElementById("photo-remove");
   let currentSummary = "";
   let currentPhoto = "";
+  let cigarsCache = [];
 
   // Photo handling
   photoInput.addEventListener("change", () => {
@@ -461,7 +461,6 @@
     if (!file) return;
     const reader = new FileReader();
     reader.onload = (e) => {
-      // Resize to keep localStorage manageable
       const img = new Image();
       img.onload = () => {
         const canvas = document.createElement("canvas");
@@ -491,12 +490,30 @@
     photoPreview.style.display = "none";
   });
 
-  function load() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
-    catch { return []; }
+  // Server API helpers
+  async function loadFromServer() {
+    try {
+      const res = await fetch("/api/cigars");
+      if (!res.ok) throw new Error("Failed to load");
+      cigarsCache = await res.json();
+    } catch {
+      cigarsCache = [];
+    }
+    render();
   }
 
-  function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+  async function saveToServer(entry) {
+    const res = await fetch("/api/cigars", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(entry),
+    });
+    if (!res.ok) {
+      const data = await res.json();
+      throw new Error(data.error || "Failed to save");
+    }
+    return res.json();
+  }
 
   function setDots(v) {
     ratingInput.value = v;
@@ -514,10 +531,9 @@
   }
 
   function render() {
-    const cigars = load();
-    countEl.textContent = cigars.length ? `(${cigars.length})` : "";
-    if (!cigars.length) { list.innerHTML = '<div class="empty">Nothing yet.</div>'; return; }
-    list.innerHTML = cigars.map(c => {
+    countEl.textContent = cigarsCache.length ? `(${cigarsCache.length})` : "";
+    if (!cigarsCache.length) { list.innerHTML = '<div class="empty">Nothing yet.</div>'; return; }
+    list.innerHTML = cigarsCache.map(c => {
       let dots = "";
       for (let i = 1; i <= 5; i++) dots += `<div class="card-dot${i <= c.rating ? " filled" : ""}"></div>`;
       const infoHtml = c.summary ? `<div class="card-info">${esc(c.summary)}</div>` : "";
@@ -576,31 +592,41 @@
     currentSummary = "";
   });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("name").value.trim();
     const brand = document.getElementById("brand").value.trim();
     const rating = Number(ratingInput.value);
     const review = document.getElementById("review").value.trim();
     if (!name || !brand || !review) { showErr("Fill in all fields."); return; }
-    const cigars = load();
-    const entry = { id: Date.now(), name, brand, rating, review, date: new Date().toISOString() };
-    if (currentSummary) entry.summary = currentSummary;
-    if (currentPhoto) entry.photo = currentPhoto;
-    cigars.unshift(entry);
-    save(cigars);
-    form.reset();
-    setDots(3);
-    cigarInfo.style.display = "none";
-    currentSummary = "";
-    currentPhoto = "";
-    photoDrop.style.display = "block";
-    photoPreview.style.display = "none";
-    render();
+
+    const submitBtn = document.getElementById("submit-btn");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Saving...";
+
+    try {
+      const entry = { name, brand, rating, review };
+      if (currentSummary) entry.summary = currentSummary;
+      if (currentPhoto) entry.photo = currentPhoto;
+      await saveToServer(entry);
+      form.reset();
+      setDots(3);
+      cigarInfo.style.display = "none";
+      currentSummary = "";
+      currentPhoto = "";
+      photoDrop.style.display = "block";
+      photoPreview.style.display = "none";
+      await loadFromServer();
+    } catch (err) {
+      showErr(err.message);
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Add";
+    }
   });
 
   async function share(id) {
-    const c = load().find(x => x.id === id);
+    const c = cigarsCache.find(x => x.id === id);
     if (!c) return;
     const dots = "\u25CF".repeat(c.rating) + "\u25CB".repeat(5 - c.rating);
     const text = `${c.name} by ${c.brand}\n${dots}\n\n${c.review}\n\n- Stogie Scores`;
@@ -628,7 +654,7 @@
   }
 
   setDots(3);
-  render();
+  loadFromServer();
 </script>
 
 </body>

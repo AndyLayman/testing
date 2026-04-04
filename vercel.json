@@ -1,5 +1,6 @@
 {
   "rewrites": [
-    { "source": "/api/info", "destination": "/api/info" }
+    { "source": "/api/info", "destination": "/api/info" },
+    { "source": "/api/cigars", "destination": "/api/cigars" }
   ]
 }
