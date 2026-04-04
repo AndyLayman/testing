@@ -1,0 +1,13 @@
+{
+  "name": "cigar-rating-app",
+  "version": "1.0.0",
+  "description": "A cigar rating app with AI-generated cheeky review headlines",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.52.0",
+    "express": "^4.21.0"
+  }
+}
