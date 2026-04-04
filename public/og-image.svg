@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#000"/>
-  <text x="600" y="380" text-anchor="middle" fill="#fff" font-family="'Playfair Display', Georgia, serif" font-size="360" font-weight="900">S</text>
-  <text x="600" y="520" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="36" font-weight="600">Stogie Scores</text>
-  <text x="600" y="560" text-anchor="middle" fill="#666" font-family="Inter, sans-serif" font-size="16" letter-spacing="4">RATE  ·  REVIEW  ·  REMEMBER</text>
+  <g transform="translate(450, -80) scale(0.28)">
+    <path fill="#fff" d="M256 363Q306 363 332.0 374.5Q358 386 378 400Q390 407 397.5 410.5Q405 414 412 414Q422 414 426.5 403.0Q431 392 434 370H457Q456 387 454.5 410.5Q453 434 452.5 472.5Q452 511 452 574H429Q426 526 408.0 482.0Q390 438 355.5 410.0Q321 382 265 382Q212 382 177.5 414.0Q143 446 143 498Q143 543 166.0 573.5Q189 604 227.5 628.5Q266 653 311 681Q363 713 403.5 744.5Q444 776 467.5 814.0Q491 852 491 906Q491 970 462.0 1012.0Q433 1054 385.0 1075.0Q337 1096 279 1096Q226 1096 195.0 1084.0Q164 1072 142 1059Q120 1045 108 1045Q98 1045 93.5 1056.0Q89 1067 86 1089H63Q65 1068 65.5 1039.5Q66 1011 66.5 965.0Q67 919 67 849H90Q94 909 112.5 961.0Q131 1013 169.5 1044.5Q208 1076 272 1076Q305 1076 334.5 1062.5Q364 1049 383.0 1019.5Q402 990 402 943Q402 902 382.5 871.5Q363 841 328.0 814.5Q293 788 246 760Q199 731 158.0 701.0Q117 671 92.5 631.5Q68 592 68 536Q68 477 94.5 438.5Q121 400 164.0 381.5Q207 363 256 363Z"/>
+  </g>
+  <text x="600" y="540" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="36" font-weight="600">Stogie Scores</text>
+  <text x="600" y="580" text-anchor="middle" fill="#666" font-family="Inter, sans-serif" font-size="16" letter-spacing="4">RATE  ·  REVIEW  ·  REMEMBER</text>
 </svg>
