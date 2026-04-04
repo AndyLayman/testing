@@ -228,6 +228,56 @@
       font-size: 0.8rem;
       display: none;
     }
+
+    /* Cigar name field with lookup */
+    .name-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .name-row input { flex: 1; }
+
+    .lookup-btn {
+      background: none;
+      border: 1px solid #222;
+      color: #555;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 6px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      white-space: nowrap;
+      margin-bottom: 1px;
+    }
+
+    .lookup-btn:hover { color: #fff; border-color: #444; }
+    .lookup-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .cigar-info {
+      font-size: 0.75rem;
+      color: #555;
+      font-weight: 300;
+      line-height: 1.5;
+      padding: 8px 0 0;
+      display: none;
+    }
+
+    .cigar-info.loading {
+      color: #333;
+    }
+
+    /* Info on review cards */
+    .card-info {
+      font-size: 0.72rem;
+      color: #444;
+      font-weight: 300;
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 8px;
+    }
   </style>
 </head>
 <body>
@@ -243,7 +293,11 @@
   <form id="form">
     <div class="field">
       <label>Cigar</label>
-      <input type="text" id="name" placeholder="Name" required>
+      <div class="name-row">
+        <input type="text" id="name" placeholder="Name" required>
+        <button type="button" class="lookup-btn" id="lookup-btn">Lookup</button>
+      </div>
+      <div class="cigar-info" id="cigar-info"></div>
     </div>
     <div class="field">
       <label>Brand</label>
@@ -280,6 +334,9 @@
   const list = document.getElementById("list");
   const countEl = document.getElementById("count");
   const errorEl = document.getElementById("error");
+  const lookupBtn = document.getElementById("lookup-btn");
+  const cigarInfo = document.getElementById("cigar-info");
+  let currentSummary = "";
 
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; }
@@ -310,12 +367,14 @@
     list.innerHTML = cigars.map(c => {
       let dots = "";
       for (let i = 1; i <= 5; i++) dots += `<div class="card-dot${i <= c.rating ? " filled" : ""}"></div>`;
+      const infoHtml = c.summary ? `<div class="card-info">${esc(c.summary)}</div>` : "";
       return `<div class="card">
         <div class="card-top">
           <span class="card-name">${esc(c.name)}</span>
           <button class="card-delete" onclick="del(${c.id})">&#10005;</button>
         </div>
         <div class="card-brand">${esc(c.brand)}</div>
+        ${infoHtml}
         <div class="card-dots">${dots}</div>
         <div class="card-review">${esc(c.review)}</div>
         <div class="card-date">${fmtDate(c.date)}</div>
@@ -328,6 +387,40 @@
     setTimeout(() => errorEl.style.display = "none", 3000);
   }
 
+  // Cigar lookup
+  lookupBtn.addEventListener("click", async () => {
+    const name = document.getElementById("name").value.trim();
+    if (!name) { showErr("Enter a cigar name first."); return; }
+    lookupBtn.disabled = true;
+    cigarInfo.textContent = "Looking up...";
+    cigarInfo.classList.add("loading");
+    cigarInfo.style.display = "block";
+    currentSummary = "";
+    try {
+      const res = await fetch("/api/info", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name }),
+      });
+      if (!res.ok) throw new Error("Lookup failed");
+      const { summary } = await res.json();
+      currentSummary = summary;
+      cigarInfo.textContent = summary;
+      cigarInfo.classList.remove("loading");
+    } catch {
+      cigarInfo.textContent = "Could not look up this cigar.";
+      cigarInfo.classList.remove("loading");
+    } finally {
+      lookupBtn.disabled = false;
+    }
+  });
+
+  // Clear info when name changes
+  document.getElementById("name").addEventListener("input", () => {
+    cigarInfo.style.display = "none";
+    currentSummary = "";
+  });
+
   form.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("name").value.trim();
@@ -336,10 +429,14 @@
     const review = document.getElementById("review").value.trim();
     if (!name || !brand || !review) { showErr("Fill in all fields."); return; }
     const cigars = load();
-    cigars.unshift({ id: Date.now(), name, brand, rating, review, date: new Date().toISOString() });
+    const entry = { id: Date.now(), name, brand, rating, review, date: new Date().toISOString() };
+    if (currentSummary) entry.summary = currentSummary;
+    cigars.unshift(entry);
     save(cigars);
     form.reset();
     setDots(3);
+    cigarInfo.style.display = "none";
+    currentSummary = "";
     render();
   });
 
