@@ -631,6 +631,9 @@
     const dots = "\u25CF".repeat(c.rating) + "\u25CB".repeat(5 - c.rating);
     const text = `${c.name} by ${c.brand}\n${dots}\n\n${c.review}\n\n- Stogie Scores`;
 
+    // Copy caption to clipboard so it's ready to paste on Instagram
+    try { await navigator.clipboard.writeText(text); } catch {}
+
     if (navigator.share) {
       const shareData = { title: `${c.name} - Stogie Scores`, text };
 
@@ -647,9 +650,7 @@
 
       navigator.share(shareData).catch(() => {});
     } else {
-      navigator.clipboard.writeText(text).then(() => {
-        showErr("Copied to clipboard!");
-      }).catch(() => {});
+      showErr("Caption copied to clipboard!");
     }
   }
 
