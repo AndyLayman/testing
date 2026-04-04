@@ -618,8 +618,11 @@
     const dots = "\u25CF".repeat(c.rating) + "\u25CB".repeat(5 - c.rating);
     const text = `${c.name}\n\n${dots}\n\n${c.review}\n\n- Stogie Scores`;
 
-    // Copy caption to clipboard so it's ready to paste on Instagram
-    try { await navigator.clipboard.writeText(text); } catch {}
+    // Copy caption to clipboard first so it's ready to paste
+    try {
+      await navigator.clipboard.writeText(text);
+      showErr("Caption copied! Paste it after sharing.");
+    } catch {}
 
     if (navigator.share) {
       const shareData = { title: `${c.name} - Stogie Scores`, text };
