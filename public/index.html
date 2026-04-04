@@ -202,13 +202,6 @@
 
     .card-share:active { opacity: 0.5; }
 
-    .card-brand {
-      font-size: 0.75rem;
-      color: #fff;
-      font-weight: 300;
-      margin-bottom: 8px;
-    }
-
     .card-dots {
       display: flex;
       gap: 5px;
@@ -394,14 +387,10 @@
     <div class="field">
       <label>Cigar</label>
       <div class="name-row">
-        <input type="text" id="name" placeholder="Name" required>
+        <input type="text" id="name" placeholder="e.g. Montecristo No. 2" required>
         <button type="button" class="lookup-btn" id="lookup-btn">Lookup</button>
       </div>
       <div class="cigar-info" id="cigar-info"></div>
-    </div>
-    <div class="field">
-      <label>Brand</label>
-      <input type="text" id="brand" placeholder="Brand" required>
     </div>
     <div class="field">
       <label>Rating</label>
@@ -543,7 +532,6 @@
           <span class="card-name">${esc(c.name)}</span>
           <button class="card-share" onclick="share(${c.id})">Share</button>
         </div>
-        <div class="card-brand">${esc(c.brand)}</div>
         ${infoHtml}
         ${photoHtml}
         <div class="card-dots">${dots}</div>
@@ -595,17 +583,16 @@
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const name = document.getElementById("name").value.trim();
-    const brand = document.getElementById("brand").value.trim();
     const rating = Number(ratingInput.value);
     const review = document.getElementById("review").value.trim();
-    if (!name || !brand || !review) { showErr("Fill in all fields."); return; }
+    if (!name || !review) { showErr("Fill in all fields."); return; }
 
     const submitBtn = document.getElementById("submit-btn");
     submitBtn.disabled = true;
     submitBtn.textContent = "Saving...";
 
     try {
-      const entry = { name, brand, rating, review };
+      const entry = { name, rating, review };
       if (currentSummary) entry.summary = currentSummary;
       if (currentPhoto) entry.photo = currentPhoto;
       await saveToServer(entry);
@@ -629,7 +616,7 @@
     const c = cigarsCache.find(x => x.id === id);
     if (!c) return;
     const dots = "\u25CF".repeat(c.rating) + "\u25CB".repeat(5 - c.rating);
-    const text = `${c.name} by ${c.brand}\n${dots}\n\n${c.review}\n\n- Stogie Scores`;
+    const text = `${c.name}\n\n${dots}\n\n${c.review}\n\n- Stogie Scores`;
 
     // Copy caption to clipboard so it's ready to paste on Instagram
     try { await navigator.clipboard.writeText(text); } catch {}

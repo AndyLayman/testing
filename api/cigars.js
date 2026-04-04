@@ -21,14 +21,13 @@ module.exports = async function handler(req, res) {
     }
 
     if (req.method === "POST") {
-      const { name, brand, rating, review, summary, photo } = req.body || {};
-      if (!name || !brand || !rating || !review) {
-        return res.status(400).json({ error: "name, brand, rating, and review are required" });
+      const { name, rating, review, summary, photo } = req.body || {};
+      if (!name || !rating || !review) {
+        return res.status(400).json({ error: "name, rating, and review are required" });
       }
       const entry = {
         id: Date.now(),
         name,
-        brand,
         rating: Number(rating),
         review,
         date: new Date().toISOString(),
