@@ -570,15 +570,22 @@
     setTimeout(() => { errorEl.style.display = "none"; }, 5000);
   }
 
-  // Load reviews on page load
-  async function loadReviews() {
+  // localStorage helpers
+  const STORAGE_KEY = "stogie-scores-cigars";
+
+  function loadCigars() {
     try {
-      const res = await fetch("/api/cigars");
-      const cigars = await res.json();
-      renderReviews(cigars);
-    } catch {
-      showError("Failed to load reviews.");
-    }
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    } catch { return []; }
+  }
+
+  function saveCigars(cigars) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(cigars));
+  }
+
+  // Load and render reviews from localStorage
+  function loadReviews() {
+    renderReviews(loadCigars());
   }
 
   // Submit new review
@@ -599,7 +606,7 @@
     submitBtn.innerHTML = '<span class="spinner"></span>Generating witty headline...';
 
     try {
-      const res = await fetch("/api/cigars", {
+      const res = await fetch("/api/headline", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, brand, rating, review }),
@@ -610,10 +617,23 @@
         throw new Error(err.error || "Something went wrong");
       }
 
+      const { headline } = await res.json();
+      const cigars = loadCigars();
+      cigars.unshift({
+        id: Date.now(),
+        name,
+        brand,
+        rating,
+        review,
+        headline,
+        date: new Date().toISOString(),
+      });
+      saveCigars(cigars);
+
       form.reset();
       ratingSlider.value = 3;
       updateStars(3);
-      await loadReviews();
+      loadReviews();
     } catch (err) {
       showError(err.message);
     } finally {
@@ -623,14 +643,11 @@
   });
 
   // Delete a review
-  async function deleteCigar(id) {
+  function deleteCigar(id) {
     if (!confirm("Remove this review?")) return;
-    try {
-      await fetch(`/api/cigars/${id}`, { method: "DELETE" });
-      await loadReviews();
-    } catch {
-      showError("Failed to delete review.");
-    }
+    const cigars = loadCigars().filter((c) => c.id !== id);
+    saveCigars(cigars);
+    loadReviews();
   }
 
   // Initial load
