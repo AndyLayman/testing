@@ -12,7 +12,7 @@
   <meta property="og:description" content="Rate. Review. Remember.">
   <meta property="og:image" content="/og-image.svg">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;700;900&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -31,21 +31,31 @@
     }
 
     header {
-      padding: 40px 0 32px;
+      padding: 48px 0 36px;
+      text-align: center;
     }
 
     header h1 {
-      font-size: 1.4rem;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    header .line {
+      width: 40px;
+      height: 1px;
+      background: #fff;
+      margin: 10px auto;
     }
 
     header p {
       color: #fff;
-      font-size: 0.7rem;
-      margin-top: 2px;
-      letter-spacing: 0.1em;
+      font-size: 0.6rem;
+      letter-spacing: 0.25em;
       text-transform: uppercase;
+      font-weight: 300;
     }
 
     /* Form */
@@ -374,6 +384,7 @@
 <div class="container">
   <header>
     <h1>Stogie Scores</h1>
+    <div class="line"></div>
     <p>Rate &middot; Review &middot; Remember</p>
   </header>
 
