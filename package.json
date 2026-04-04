@@ -4,6 +4,6 @@
   "description": "Minimal cigar rating app with AI-powered cigar summaries",
   "dependencies": {
     "@anthropic-ai/sdk": "^0.52.0",
-    "@upstash/redis": "^1.34.0"
+    "mongodb": "^6.12.0"
   }
 }
