@@ -1,5 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/api/headline", "destination": "/api/headline" }
-  ]
-}

@@ -1,8 +1,0 @@
-{
-  "name": "cigar-rating-app",
-  "version": "1.0.0",
-  "description": "A cigar rating app with AI-generated cheeky review headlines",
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.52.0"
-  }
-}

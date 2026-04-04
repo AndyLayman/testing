@@ -5,273 +5,227 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Stogie Scores</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    :root {
-      --bg: #1a1410;
-      --card: #231d17;
-      --input: #2e261e;
-      --border: rgba(212, 168, 75, 0.12);
-      --gold: #d4a84b;
-      --gold-light: #e8c97a;
-      --gold-dim: #8a6d2b;
-      --text: #e0d5c8;
-      --muted: #8a7e70;
-      --red: #c0392b;
-    }
-
     body {
       font-family: 'Inter', sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: #000;
+      color: #fff;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 540px;
+      max-width: 480px;
       margin: 0 auto;
       padding: 16px;
     }
 
     header {
-      text-align: center;
-      padding: 32px 0 24px;
-      margin-bottom: 24px;
+      padding: 40px 0 32px;
     }
 
     header h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 2rem;
-      font-weight: 900;
-      color: var(--gold);
-      letter-spacing: 1px;
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
     header p {
-      color: var(--muted);
-      font-size: 0.75rem;
-      margin-top: 4px;
-      letter-spacing: 3px;
+      color: #555;
+      font-size: 0.7rem;
+      margin-top: 2px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
     /* Form */
-    .form-section {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 32px;
-      border: 1px solid var(--border);
+    form { margin-bottom: 48px; }
+
+    .field {
+      margin-bottom: 16px;
     }
 
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    .form-group label {
+    .field label {
       display: block;
-      font-size: 0.7rem;
+      font-size: 0.65rem;
       font-weight: 500;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--muted);
+      letter-spacing: 0.1em;
+      color: #666;
       margin-bottom: 6px;
     }
 
-    .form-group input,
-    .form-group textarea {
+    .field input,
+    .field textarea {
       width: 100%;
-      padding: 10px 12px;
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      color: var(--text);
+      padding: 10px 0;
+      background: none;
+      border: none;
+      border-bottom: 1px solid #222;
+      color: #fff;
       font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
+      font-weight: 300;
     }
 
-    .form-group input:focus,
-    .form-group textarea:focus {
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: #333;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
       outline: none;
-      border-color: var(--gold-dim);
+      border-bottom-color: #fff;
     }
 
-    .form-group textarea {
-      resize: vertical;
-      min-height: 80px;
+    .field textarea {
+      resize: none;
+      min-height: 60px;
     }
 
-    /* Star Rating - tap only */
-    .rating-group {
-      margin-bottom: 14px;
-    }
-
-    .rating-group label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .stars-input {
+    /* Dot Rating */
+    .dots {
       display: flex;
-      gap: 8px;
-      font-size: 2rem;
-      user-select: none;
-      -webkit-user-select: none;
+      gap: 10px;
+      padding: 4px 0;
     }
 
-    .stars-input .star {
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1.5px solid #333;
       cursor: pointer;
-      color: var(--input);
-      transition: color 0.12s;
-      line-height: 1;
+      transition: background 0.1s, border-color 0.1s;
     }
 
-    .stars-input .star.active {
-      color: var(--gold);
+    .dot.active {
+      background: #fff;
+      border-color: #fff;
     }
 
     .submit-btn {
       width: 100%;
       padding: 12px;
-      background: var(--gold);
-      color: var(--bg);
+      background: #fff;
+      color: #000;
       font-family: 'Inter', sans-serif;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
       border: none;
-      border-radius: 8px;
+      border-radius: 6px;
       cursor: pointer;
-      margin-top: 4px;
+      margin-top: 8px;
     }
 
-    .submit-btn:active { opacity: 0.85; }
-    .submit-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .submit-btn:active { opacity: 0.7; }
+    .submit-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
-    .submit-btn .spinner {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      border: 2px solid rgba(26, 20, 16, 0.3);
-      border-top-color: var(--bg);
-      border-radius: 50%;
-      animation: spin 0.6s linear infinite;
-      vertical-align: middle;
-      margin-right: 6px;
+    /* Divider */
+    .divider {
+      height: 1px;
+      background: #151515;
+      margin-bottom: 24px;
     }
 
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    /* Reviews */
-    .reviews-header {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      color: var(--gold);
-      margin-bottom: 16px;
+    .section-label {
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #444;
+      margin-bottom: 20px;
     }
 
-    .reviews-header span {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-left: 8px;
+    .empty {
+      color: #333;
+      font-size: 0.8rem;
+      font-weight: 300;
+      padding: 20px 0;
     }
 
-    .empty-state {
-      text-align: center;
-      padding: 40px 16px;
-      color: var(--muted);
-      font-size: 0.85rem;
+    /* Review Card */
+    .card {
+      border-bottom: 1px solid #111;
+      padding: 16px 0;
     }
 
-    .review-card {
-      background: var(--card);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 12px;
-      border: 1px solid var(--border);
-      animation: fadeIn 0.25s ease;
-    }
+    .card:last-child { border-bottom: none; }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .review-top {
+    .card-top {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-      margin-bottom: 8px;
+      align-items: center;
+      margin-bottom: 4px;
     }
 
-    .review-headline {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--gold-light);
-      font-style: italic;
-      line-height: 1.3;
+    .card-name {
+      font-size: 0.9rem;
+      font-weight: 500;
     }
 
-    .delete-btn {
+    .card-delete {
       background: none;
       border: none;
-      color: var(--muted);
+      color: #333;
       cursor: pointer;
-      font-size: 0.9rem;
-      padding: 2px 6px;
-      border-radius: 4px;
-      flex-shrink: 0;
-      opacity: 0.5;
+      font-size: 0.75rem;
+      padding: 2px 4px;
     }
 
-    .delete-btn:hover { color: var(--red); opacity: 1; }
+    .card-delete:hover { color: #888; }
 
-    .review-meta {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .review-stars {
-      color: var(--gold);
-      font-size: 0.85rem;
-      letter-spacing: 1px;
+    .card-brand {
+      font-size: 0.75rem;
+      color: #555;
+      font-weight: 300;
       margin-bottom: 8px;
     }
 
-    .review-text {
-      color: var(--muted);
-      font-size: 0.82rem;
-      line-height: 1.5;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    .card-dots {
+      display: flex;
+      gap: 5px;
+      margin-bottom: 10px;
     }
 
-    .review-date {
-      color: rgba(138, 126, 112, 0.5);
-      font-size: 0.7rem;
+    .card-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: 1px solid #333;
+    }
+
+    .card-dot.filled {
+      background: #fff;
+      border-color: #fff;
+    }
+
+    .card-review {
+      font-size: 0.8rem;
+      color: #666;
+      font-weight: 300;
+      line-height: 1.5;
+    }
+
+    .card-date {
+      font-size: 0.65rem;
+      color: #2a2a2a;
       margin-top: 8px;
     }
 
     .error-msg {
-      background: rgba(192, 57, 43, 0.12);
-      border: 1px solid rgba(192, 57, 43, 0.25);
-      color: #e8a09a;
-      padding: 10px 12px;
-      border-radius: 8px;
-      margin-bottom: 14px;
-      font-size: 0.82rem;
+      background: #1a0000;
+      border: 1px solid #330000;
+      color: #cc4444;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
       display: none;
     }
   </style>
@@ -281,177 +235,122 @@
 <div class="container">
   <header>
     <h1>Stogie Scores</h1>
-    <p>Rate &bull; Review &bull; Remember</p>
+    <p>Rate &middot; Review &middot; Remember</p>
   </header>
 
-  <div class="form-section">
-    <div id="error" class="error-msg"></div>
+  <div id="error" class="error-msg"></div>
 
-    <form id="cigar-form">
-      <div class="form-group">
-        <label for="name">Cigar Name</label>
-        <input type="text" id="name" placeholder="e.g. No. 2 Torpedo" required>
-      </div>
-
-      <div class="form-group">
-        <label for="brand">Brand</label>
-        <input type="text" id="brand" placeholder="e.g. Montecristo" required>
-      </div>
-
-      <div class="rating-group">
-        <label>Rating</label>
-        <div class="stars-input" id="stars-input">
-          <span class="star" data-value="1">&#9733;</span>
-          <span class="star" data-value="2">&#9733;</span>
-          <span class="star" data-value="3">&#9733;</span>
-          <span class="star" data-value="4">&#9733;</span>
-          <span class="star" data-value="5">&#9733;</span>
-        </div>
-        <input type="hidden" id="rating" value="3">
-      </div>
-
-      <div class="form-group">
-        <label for="review">Your Review</label>
-        <textarea id="review" placeholder="How was the draw, flavor, experience?" required></textarea>
-      </div>
-
-      <button type="submit" class="submit-btn" id="submit-btn">Add Review</button>
-    </form>
-  </div>
-
-  <div class="reviews-section">
-    <div class="reviews-header">Your Collection <span id="review-count"></span></div>
-    <div id="reviews-list">
-      <div class="empty-state">No cigars rated yet.</div>
+  <form id="form">
+    <div class="field">
+      <label>Cigar</label>
+      <input type="text" id="name" placeholder="Name" required>
     </div>
-  </div>
+    <div class="field">
+      <label>Brand</label>
+      <input type="text" id="brand" placeholder="Brand" required>
+    </div>
+    <div class="field">
+      <label>Rating</label>
+      <div class="dots" id="dots">
+        <div class="dot" data-v="1"></div>
+        <div class="dot" data-v="2"></div>
+        <div class="dot" data-v="3"></div>
+        <div class="dot" data-v="4"></div>
+        <div class="dot" data-v="5"></div>
+      </div>
+      <input type="hidden" id="rating" value="3">
+    </div>
+    <div class="field">
+      <label>Review</label>
+      <textarea id="review" placeholder="Your thoughts..." required></textarea>
+    </div>
+    <button type="submit" class="submit-btn" id="submit-btn">Add</button>
+  </form>
+
+  <div class="divider"></div>
+  <div class="section-label">Reviews <span id="count"></span></div>
+  <div id="list"><div class="empty">Nothing yet.</div></div>
 </div>
 
 <script>
-  const form = document.getElementById("cigar-form");
+  const KEY = "stogie-scores";
+  const form = document.getElementById("form");
+  const dotsEl = document.getElementById("dots");
   const ratingInput = document.getElementById("rating");
-  const starsInput = document.getElementById("stars-input");
-  const reviewsList = document.getElementById("reviews-list");
-  const reviewCount = document.getElementById("review-count");
-  const submitBtn = document.getElementById("submit-btn");
+  const list = document.getElementById("list");
+  const countEl = document.getElementById("count");
   const errorEl = document.getElementById("error");
 
-  const STORAGE_KEY = "stogie-scores-cigars";
-
-  function loadCigars() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  function load() {
+    try { return JSON.parse(localStorage.getItem(KEY)) || []; }
     catch { return []; }
   }
 
-  function saveCigars(cigars) {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cigars));
+  function save(d) { localStorage.setItem(KEY, JSON.stringify(d)); }
+
+  function setDots(v) {
+    ratingInput.value = v;
+    dotsEl.querySelectorAll(".dot").forEach((d, i) => d.classList.toggle("active", i < v));
   }
 
-  // Star tap interaction
-  function setStars(value) {
-    ratingInput.value = value;
-    starsInput.querySelectorAll(".star").forEach((s, i) => {
-      s.classList.toggle("active", i < value);
-    });
+  dotsEl.querySelectorAll(".dot").forEach(d =>
+    d.addEventListener("click", () => setDots(Number(d.dataset.v)))
+  );
+
+  function esc(t) { const d = document.createElement("div"); d.textContent = t; return d.innerHTML; }
+
+  function fmtDate(iso) {
+    return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
   }
 
-  starsInput.querySelectorAll(".star").forEach((star) => {
-    star.addEventListener("click", () => setStars(Number(star.dataset.value)));
-  });
-
-  function renderStars(rating) {
-    let h = "";
-    for (let i = 1; i <= 5; i++) {
-      h += i <= rating ? "&#9733;" : '<span style="opacity:0.2">&#9733;</span>';
-    }
-    return h;
-  }
-
-  function formatDate(iso) {
-    return new Date(iso).toLocaleDateString("en-US", {
-      month: "short", day: "numeric", year: "numeric"
-    });
-  }
-
-  function escapeHtml(text) {
-    const d = document.createElement("div");
-    d.textContent = text;
-    return d.innerHTML;
-  }
-
-  function renderReviews(cigars) {
-    reviewCount.textContent = cigars.length ? `(${cigars.length})` : "";
-    if (!cigars.length) {
-      reviewsList.innerHTML = '<div class="empty-state">No cigars rated yet.</div>';
-      return;
-    }
-    reviewsList.innerHTML = cigars.map((c) => `
-      <div class="review-card">
-        <div class="review-top">
-          <div class="review-headline">"${escapeHtml(c.headline)}"</div>
-          <button class="delete-btn" onclick="deleteCigar(${c.id})" title="Delete">&#10005;</button>
+  function render() {
+    const cigars = load();
+    countEl.textContent = cigars.length ? `(${cigars.length})` : "";
+    if (!cigars.length) { list.innerHTML = '<div class="empty">Nothing yet.</div>'; return; }
+    list.innerHTML = cigars.map(c => {
+      let dots = "";
+      for (let i = 1; i <= 5; i++) dots += `<div class="card-dot${i <= c.rating ? " filled" : ""}"></div>`;
+      return `<div class="card">
+        <div class="card-top">
+          <span class="card-name">${esc(c.name)}</span>
+          <button class="card-delete" onclick="del(${c.id})">&#10005;</button>
         </div>
-        <div class="review-meta">${escapeHtml(c.name)} &mdash; ${escapeHtml(c.brand)}</div>
-        <div class="review-stars">${renderStars(c.rating)}</div>
-        <div class="review-text">${escapeHtml(c.review)}</div>
-        <div class="review-date">${formatDate(c.date)}</div>
-      </div>
-    `).join("");
+        <div class="card-brand">${esc(c.brand)}</div>
+        <div class="card-dots">${dots}</div>
+        <div class="card-review">${esc(c.review)}</div>
+        <div class="card-date">${fmtDate(c.date)}</div>
+      </div>`;
+    }).join("");
   }
 
-  function showError(msg) {
-    errorEl.textContent = msg;
-    errorEl.style.display = "block";
-    setTimeout(() => { errorEl.style.display = "none"; }, 4000);
+  function showErr(m) {
+    errorEl.textContent = m; errorEl.style.display = "block";
+    setTimeout(() => errorEl.style.display = "none", 3000);
   }
 
-  function loadReviews() { renderReviews(loadCigars()); }
-
-  form.addEventListener("submit", async (e) => {
+  form.addEventListener("submit", (e) => {
     e.preventDefault();
     const name = document.getElementById("name").value.trim();
     const brand = document.getElementById("brand").value.trim();
     const rating = Number(ratingInput.value);
     const review = document.getElementById("review").value.trim();
-
-    if (!name || !brand || !review) { showError("Please fill in all fields."); return; }
-
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<span class="spinner"></span>Generating headline...';
-
-    try {
-      const res = await fetch("/api/headline", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, brand, rating, review }),
-      });
-      if (!res.ok) {
-        const err = await res.json();
-        throw new Error(err.error || "Something went wrong");
-      }
-      const { headline } = await res.json();
-      const cigars = loadCigars();
-      cigars.unshift({ id: Date.now(), name, brand, rating, review, headline, date: new Date().toISOString() });
-      saveCigars(cigars);
-      form.reset();
-      setStars(3);
-      loadReviews();
-    } catch (err) {
-      showError(err.message);
-    } finally {
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = "Add Review";
-    }
+    if (!name || !brand || !review) { showErr("Fill in all fields."); return; }
+    const cigars = load();
+    cigars.unshift({ id: Date.now(), name, brand, rating, review, date: new Date().toISOString() });
+    save(cigars);
+    form.reset();
+    setDots(3);
+    render();
   });
 
-  function deleteCigar(id) {
-    if (!confirm("Remove this review?")) return;
-    saveCigars(loadCigars().filter((c) => c.id !== id));
-    loadReviews();
+  function del(id) {
+    if (!confirm("Delete?")) return;
+    save(load().filter(c => c.id !== id));
+    render();
   }
 
-  setStars(3);
-  loadReviews();
+  setDots(3);
+  render();
 </script>
 
 </body>
