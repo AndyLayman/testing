@@ -581,14 +581,27 @@
     render();
   });
 
-  function share(id) {
+  async function share(id) {
     const c = load().find(x => x.id === id);
     if (!c) return;
     const dots = "\u25CF".repeat(c.rating) + "\u25CB".repeat(5 - c.rating);
     const text = `${c.name} by ${c.brand}\n${dots}\n\n${c.review}\n\n- Stogie Scores`;
 
     if (navigator.share) {
-      navigator.share({ title: `${c.name} - Stogie Scores`, text }).catch(() => {});
+      const shareData = { title: `${c.name} - Stogie Scores`, text };
+
+      if (c.photo) {
+        try {
+          const res = await fetch(c.photo);
+          const blob = await res.blob();
+          const file = new File([blob], "cigar.jpg", { type: "image/jpeg" });
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            shareData.files = [file];
+          }
+        } catch {}
+      }
+
+      navigator.share(shareData).catch(() => {});
     } else {
       navigator.clipboard.writeText(text).then(() => {
         showErr("Copied to clipboard!");
