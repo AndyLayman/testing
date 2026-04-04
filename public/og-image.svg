@@ -1,9 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
   <rect width="1200" height="630" fill="#000"/>
-  <g fill="none" stroke="#fff" stroke-width="42" stroke-linecap="round">
-    <path d="M530,180 C530,180 600,150 600,215 C600,280 490,260 490,330 C490,400 570,395 570,395"/>
-    <path d="M622,177 C622,177 702,147 702,212 C702,277 592,257 592,327 C592,397 672,392 672,392"/>
-  </g>
-  <text x="600" y="520" text-anchor="middle" fill="#fff" font-family="Inter,sans-serif" font-size="36" font-weight="600">Stogie Scores</text>
-  <text x="600" y="560" text-anchor="middle" fill="#666" font-family="Inter,sans-serif" font-size="16" letter-spacing="4" text-transform="uppercase">RATE  ·  REVIEW  ·  REMEMBER</text>
+  <text x="600" y="380" text-anchor="middle" fill="#fff" font-family="'Playfair Display', Georgia, serif" font-size="360" font-weight="900">S</text>
+  <text x="600" y="520" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="36" font-weight="600">Stogie Scores</text>
+  <text x="600" y="560" text-anchor="middle" fill="#666" font-family="Inter, sans-serif" font-size="16" letter-spacing="4">RATE  ·  REVIEW  ·  REMEMBER</text>
 </svg>
