@@ -34,7 +34,7 @@
     }
 
     header p {
-      color: #555;
+      color: #777;
       font-size: 0.7rem;
       margin-top: 2px;
       letter-spacing: 0.1em;
@@ -54,7 +54,7 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #666;
+      color: #888;
       margin-bottom: 6px;
     }
 
@@ -64,7 +64,7 @@
       padding: 10px 0;
       background: none;
       border: none;
-      border-bottom: 1px solid #222;
+      border-bottom: 1px solid #333;
       color: #fff;
       font-family: 'Inter', sans-serif;
       font-size: 0.9rem;
@@ -73,7 +73,7 @@
 
     .field input::placeholder,
     .field textarea::placeholder {
-      color: #333;
+      color: #555;
     }
 
     .field input:focus,
@@ -98,7 +98,7 @@
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      border: 1.5px solid #333;
+      border: 1.5px solid #555;
       cursor: pointer;
       transition: background 0.1s, border-color 0.1s;
     }
@@ -129,7 +129,7 @@
     /* Divider */
     .divider {
       height: 1px;
-      background: #151515;
+      background: #222;
       margin-bottom: 24px;
     }
 
@@ -138,7 +138,7 @@
       font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #444;
+      color: #666;
       margin-bottom: 20px;
     }
 
@@ -151,7 +151,7 @@
 
     /* Review Card */
     .card {
-      border-bottom: 1px solid #111;
+      border-bottom: 1px solid #1a1a1a;
       padding: 16px 0;
     }
 
@@ -182,7 +182,7 @@
 
     .card-brand {
       font-size: 0.75rem;
-      color: #555;
+      color: #777;
       font-weight: 300;
       margin-bottom: 8px;
     }
@@ -197,7 +197,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      border: 1px solid #333;
+      border: 1px solid #444;
     }
 
     .card-dot.filled {
@@ -207,14 +207,14 @@
 
     .card-review {
       font-size: 0.8rem;
-      color: #666;
+      color: #888;
       font-weight: 300;
       line-height: 1.5;
     }
 
     .card-date {
       font-size: 0.65rem;
-      color: #2a2a2a;
+      color: #555;
       margin-top: 8px;
     }
 
@@ -240,8 +240,8 @@
 
     .lookup-btn {
       background: none;
-      border: 1px solid #222;
-      color: #555;
+      border: 1px solid #333;
+      color: #777;
       font-family: 'Inter', sans-serif;
       font-size: 0.65rem;
       font-weight: 500;
@@ -253,7 +253,7 @@
       margin-bottom: 1px;
     }
 
-    .lookup-btn:hover { color: #fff; border-color: #444; }
+    .lookup-btn:hover { color: #fff; border-color: #666; }
     .lookup-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
     .cigar-info {
@@ -266,17 +266,94 @@
     }
 
     .cigar-info.loading {
-      color: #333;
+      color: #555;
     }
 
     /* Info on review cards */
     .card-info {
       font-size: 0.72rem;
-      color: #444;
+      color: #666;
       font-weight: 300;
       font-style: italic;
       line-height: 1.4;
       margin-bottom: 8px;
+    }
+
+    /* Photo upload */
+    .photo-upload {
+      position: relative;
+      margin-bottom: 16px;
+    }
+
+    .photo-upload label {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #888;
+      margin-bottom: 6px;
+    }
+
+    .photo-drop {
+      border: 1px dashed #333;
+      border-radius: 6px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+
+    .photo-drop:hover { border-color: #444; }
+
+    .photo-drop span {
+      font-size: 0.75rem;
+      color: #666;
+      font-weight: 300;
+    }
+
+    .photo-drop input {
+      display: none;
+    }
+
+    .photo-preview {
+      position: relative;
+      display: none;
+    }
+
+    .photo-preview img {
+      width: 100%;
+      max-height: 200px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .photo-remove {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.7);
+      border: none;
+      color: #888;
+      font-size: 0.7rem;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .photo-remove:hover { color: #fff; }
+
+    /* Card photo */
+    .card-photo {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 4px;
+      margin-bottom: 10px;
+      display: block;
     }
   </style>
 </head>
@@ -318,6 +395,17 @@
       <label>Review</label>
       <textarea id="review" placeholder="Your thoughts..." required></textarea>
     </div>
+    <div class="photo-upload">
+      <label>Photo <span style="color:#333; text-transform:none; letter-spacing:0;">(optional)</span></label>
+      <div class="photo-drop" id="photo-drop" onclick="document.getElementById('photo-input').click()">
+        <span>Tap to add a photo</span>
+        <input type="file" id="photo-input" accept="image/*">
+      </div>
+      <div class="photo-preview" id="photo-preview">
+        <img id="photo-img">
+        <button type="button" class="photo-remove" id="photo-remove">&#10005;</button>
+      </div>
+    </div>
     <button type="submit" class="submit-btn" id="submit-btn">Add</button>
   </form>
 
@@ -336,7 +424,49 @@
   const errorEl = document.getElementById("error");
   const lookupBtn = document.getElementById("lookup-btn");
   const cigarInfo = document.getElementById("cigar-info");
+  const photoInput = document.getElementById("photo-input");
+  const photoDrop = document.getElementById("photo-drop");
+  const photoPreview = document.getElementById("photo-preview");
+  const photoImg = document.getElementById("photo-img");
+  const photoRemove = document.getElementById("photo-remove");
   let currentSummary = "";
+  let currentPhoto = "";
+
+  // Photo handling
+  photoInput.addEventListener("change", () => {
+    const file = photoInput.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      // Resize to keep localStorage manageable
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const max = 800;
+        let w = img.width, h = img.height;
+        if (w > max || h > max) {
+          if (w > h) { h = Math.round(h * max / w); w = max; }
+          else { w = Math.round(w * max / h); h = max; }
+        }
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        currentPhoto = canvas.toDataURL("image/jpeg", 0.7);
+        photoImg.src = currentPhoto;
+        photoDrop.style.display = "none";
+        photoPreview.style.display = "block";
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  photoRemove.addEventListener("click", () => {
+    currentPhoto = "";
+    photoInput.value = "";
+    photoDrop.style.display = "block";
+    photoPreview.style.display = "none";
+  });
 
   function load() {
     try { return JSON.parse(localStorage.getItem(KEY)) || []; }
@@ -368,6 +498,7 @@
       let dots = "";
       for (let i = 1; i <= 5; i++) dots += `<div class="card-dot${i <= c.rating ? " filled" : ""}"></div>`;
       const infoHtml = c.summary ? `<div class="card-info">${esc(c.summary)}</div>` : "";
+      const photoHtml = c.photo ? `<img class="card-photo" src="${c.photo}" alt="Cigar photo">` : "";
       return `<div class="card">
         <div class="card-top">
           <span class="card-name">${esc(c.name)}</span>
@@ -375,6 +506,7 @@
         </div>
         <div class="card-brand">${esc(c.brand)}</div>
         ${infoHtml}
+        ${photoHtml}
         <div class="card-dots">${dots}</div>
         <div class="card-review">${esc(c.review)}</div>
         <div class="card-date">${fmtDate(c.date)}</div>
@@ -431,12 +563,16 @@
     const cigars = load();
     const entry = { id: Date.now(), name, brand, rating, review, date: new Date().toISOString() };
     if (currentSummary) entry.summary = currentSummary;
+    if (currentPhoto) entry.photo = currentPhoto;
     cigars.unshift(entry);
     save(cigars);
     form.reset();
     setDots(3);
     cigarInfo.style.display = "none";
     currentSummary = "";
+    currentPhoto = "";
+    photoDrop.style.display = "block";
+    photoPreview.style.display = "none";
     render();
   });
 
