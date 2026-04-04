@@ -534,13 +534,13 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name }),
       });
-      if (!res.ok) throw new Error("Lookup failed");
-      const { summary } = await res.json();
-      currentSummary = summary;
-      cigarInfo.textContent = summary;
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || "Lookup failed");
+      currentSummary = data.summary;
+      cigarInfo.textContent = data.summary;
       cigarInfo.classList.remove("loading");
-    } catch {
-      cigarInfo.textContent = "Could not look up this cigar.";
+    } catch (err) {
+      cigarInfo.textContent = err.message || "Could not look up this cigar.";
       cigarInfo.classList.remove("loading");
     } finally {
       lookupBtn.disabled = false;

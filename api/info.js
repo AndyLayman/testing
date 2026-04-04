@@ -1,17 +1,22 @@
-const Anthropic = require("@anthropic-ai/sdk").default;
+const AnthropicModule = require("@anthropic-ai/sdk");
+const Anthropic = AnthropicModule.default || AnthropicModule;
 
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
 
-  const { name } = req.body;
+  const { name } = req.body || {};
   if (!name || !name.trim()) {
     return res.status(400).json({ error: "Cigar name is required" });
   }
 
+  if (!process.env.ANTHROPIC_API_KEY) {
+    return res.status(500).json({ error: "ANTHROPIC_API_KEY not configured" });
+  }
+
   try {
-    const client = new Anthropic();
+    const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
     const message = await client.messages.create({
       model: "claude-sonnet-4-6",
       max_tokens: 150,
@@ -27,6 +32,6 @@ module.exports = async function handler(req, res) {
     res.json({ summary });
   } catch (err) {
     console.error("Error fetching cigar info:", err.message);
-    res.status(500).json({ error: "Failed to fetch cigar info" });
+    res.status(500).json({ error: "Failed to fetch cigar info: " + err.message });
   }
 };
