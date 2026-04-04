@@ -169,16 +169,21 @@
       font-weight: 500;
     }
 
-    .card-delete {
+    .card-share {
       background: none;
-      border: none;
+      border: 1px solid #333;
       color: #fff;
       cursor: pointer;
-      font-size: 0.75rem;
-      padding: 2px 4px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.6rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      padding: 4px 8px;
+      border-radius: 4px;
+      flex-shrink: 0;
     }
 
-    .card-delete:hover { color: #fff; }
+    .card-share:active { opacity: 0.5; }
 
     .card-brand {
       font-size: 0.75rem;
@@ -502,7 +507,7 @@
       return `<div class="card">
         <div class="card-top">
           <span class="card-name">${esc(c.name)}</span>
-          <button class="card-delete" onclick="del(${c.id})">&#10005;</button>
+          <button class="card-share" onclick="share(${c.id})">Share</button>
         </div>
         <div class="card-brand">${esc(c.brand)}</div>
         ${infoHtml}
@@ -576,10 +581,19 @@
     render();
   });
 
-  function del(id) {
-    if (!confirm("Delete?")) return;
-    save(load().filter(c => c.id !== id));
-    render();
+  function share(id) {
+    const c = load().find(x => x.id === id);
+    if (!c) return;
+    const dots = "\u25CF".repeat(c.rating) + "\u25CB".repeat(5 - c.rating);
+    const text = `${c.name} by ${c.brand}\n${dots}\n\n${c.review}\n\n- Stogie Scores`;
+
+    if (navigator.share) {
+      navigator.share({ title: `${c.name} - Stogie Scores`, text }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(text).then(() => {
+        showErr("Copied to clipboard!");
+      }).catch(() => {});
+    }
   }
 
   setDots(3);
